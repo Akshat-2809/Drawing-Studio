@@ -1,0 +1,302 @@
+/* Voice Commands */
+.voice-controls {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 200px;
+}
+
+.voice-controls h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-controls h3 i {
+    color: #667eea;
+}
+
+.voice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.voice-header h3 {
+    margin: 0;
+    flex: 1;
+}
+
+.voice-close-btn {
+    background: transparent;
+    border: none;
+    color: #718096;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 12px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-close-btn:hover {
+    background: #f7fafc;
+    color: #2d3748;
+}
+
+.voice-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    width: 100%;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.voice-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.voice-button:active {
+    transform: translateY(0);
+}
+
+.voice-button.listening {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    animation: pulse 2s infinite;
+}
+
+.voice-button.error {
+    background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+}
+
+.voice-button:disabled {
+    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(72, 187, 120, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(72, 187, 120, 0);
+    }
+}
+
+#voiceStatus {
+    font-size: 12px;
+    color: #4a5568;
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+#voiceStatus.listening {
+    color: #38a169;
+}
+
+#voiceStatus.error {
+    color: #e53e3e;
+}
+
+#voiceFeedback {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: #2d3748;
+    margin-top: 8px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-weight: 500;
+}
+
+.voice-help-button {
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #4a5568;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 5px;
+    transition: all 0.2s ease;
+}
+
+.voice-help-button:hover {
+    background: #f7fafc;
+    color: #2d3748;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .voice-controls {
+        position: fixed;
+        top: auto;
+        bottom: 80px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}
+
+/* Voice command indicators */
+.voice-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    text-align: center;
+}
+
+.voice-indicator.show {
+    opacity: 1;
+}
+
+.voice-indicator i {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #48bb78;
+}
+
+/* Microphone permission prompt */
+.mic-permission-prompt {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 10000;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+}
+
+.mic-permission-prompt.show {
+    transform: translateY(0);
+}
+
+.mic-permission-prompt button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s ease;
+}
+
+.mic-permission-prompt button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Voice Commands Navigation Button */
+.voice-nav-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-right: 10px;
+}
+
+.voice-nav-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+.voice-nav-btn.active {
+    background: rgba(72, 187, 120, 0.8);
+    color: white;
+}
+
+.voice-nav-btn.active:hover {
+    background: rgba(72, 187, 120, 0.9);
+}
+
+.voice-nav-btn.disabled {
+    background: rgba(160, 174, 192, 0.5);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.voice-nav-btn.disabled:hover {
+    background: rgba(160, 174, 192, 0.5);
+    transform: none;
+}
+
+/* Dark theme  */
+body.dark-theme .voice-nav-btn {
+    background: rgba(45, 55, 72, 0.8);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .voice-nav-btn:hover {
+    background: rgba(45, 55, 72, 0.9);
+}
+
+body.dark-theme .voice-nav-btn.active {
+    background: rgba(72, 187, 120, 0.8);
+    color: white;
+}
+
+/* Hide voice controls when disabled */
+.voice-controls.disabled {
+    display: none !important;
+}

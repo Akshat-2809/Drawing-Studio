@@ -1,0 +1,225 @@
+/* Magnifier Tool  */
+.magnifier-control {
+    margin-bottom: 15px;
+}
+
+.magnifier-control label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-color, #2d3748);
+    font-size: 0.9rem;
+}
+
+.magnifier-control i {
+    margin-right: 8px;
+    font-size: 1rem;
+    color: var(--accent-color, #667eea);
+}
+
+.magnifier-control .slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.magnifier-control .slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #e2e8f0;
+    outline: none;
+    transition: all 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.magnifier-control .slider:hover {
+    background: #cbd5e0;
+}
+
+.magnifier-control .slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent-color, #667eea);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    border: none;
+}
+
+.magnifier-control .slider::-webkit-slider-thumb:hover {
+    background: var(--accent-hover, #5a67d8);
+    transform: scale(1.1);
+}
+
+.magnifier-control .slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent-color, #667eea);
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.magnifier-control .slider::-moz-range-thumb:hover {
+    background: var(--accent-hover, #5a67d8);
+    transform: scale(1.1);
+}
+
+.magnifier-control .slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: #e2e8f0;
+    border: none;
+}
+
+.magnifier-control .slider-value {
+    background: var(--accent-color, #667eea);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    min-width: 50px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.magnifier-instructions {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.instructions-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #4a5568;
+    display: flex;
+    align-items: flex-start;
+}
+
+.instructions-text i {
+    margin-right: 8px;
+    margin-top: 2px;
+    color: #3182ce;
+    flex-shrink: 0;
+}
+
+/* Dark theme */
+.dark-theme .magnifier-instructions {
+    background: #2d3748;
+    border-color: #4a5568;
+}
+
+.dark-theme .instructions-text {
+    color: #cbd5e0;
+}
+
+.dark-theme .magnifier-control label {
+    color: #e2e8f0;
+}
+
+.dark-theme .magnifier-control .slider {
+    background: #4a5568;
+}
+
+.dark-theme .magnifier-control .slider:hover {
+    background: #68738a;
+}
+
+.dark-theme .magnifier-control .slider::-moz-range-track {
+    background: #4a5568;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .magnifier-instructions {
+        padding: 10px;
+    }
+    
+    .instructions-text {
+        font-size: 0.8rem;
+    }
+    
+    .magnifier-control .slider-container {
+        gap: 8px;
+    }
+    
+    .magnifier-control .slider-value {
+        min-width: 45px;
+        padding: 3px 6px;
+        font-size: 0.75rem;
+    }
+    
+    .magnifier-control .slider::-webkit-slider-thumb {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .magnifier-control .slider::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Animation for magnifier activation */
+@keyframes magnifier-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+    }
+}
+
+/* Visual feedback for active magnifier tool */
+.magnifier-active {
+    cursor: none !important;
+}
+
+.magnifier-active canvas {
+    cursor: none !important;
+}
+
+/* Magnifier tool icon styling when selected */
+#magnifierToolsideBarItem.selected {
+    animation: magnifier-pulse 2s infinite;
+}
+
+/* Additional utility classes */
+.magnifier-zoom-indicator {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.magnifier-crosshair {
+    position: absolute;
+    pointer-events: none;
+    z-index: 999;
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}

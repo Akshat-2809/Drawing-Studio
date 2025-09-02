@@ -1,0 +1,269 @@
+/* Shape Tool  */
+
+/* Shape Controls Container */
+.shape-controls {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.shape-controls .control-label {
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shape-controls .control-label i {
+    color: #667eea;
+}
+
+/* Shape Grid Layout */
+.shape-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Shape Buttons */
+.shape-btn {
+    background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    position: relative;
+    overflow: hidden;
+}
+
+.shape-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.shape-btn:hover::before {
+    left: 100%;
+}
+
+.shape-btn:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #edf2f7 100%);
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.shape-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+}
+
+.shape-btn.active:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Fill and Stroke Controls */
+.fill-stroke-controls {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.toggle-control {
+    flex: 1;
+    min-width: 120px;
+}
+
+.toggle-control label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #4a5568;
+    transition: color 0.2s ease;
+}
+
+.toggle-control label:hover {
+    color: #667eea;
+}
+
+.toggle-control input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #cbd5e0;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.toggle-control input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+}
+
+.toggle-control input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.toggle-control input[type="checkbox"]:hover {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Responsive  */
+@media (max-width: 768px) {
+    .shape-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+    
+    .shape-btn {
+        padding: 8px;
+        min-height: 40px;
+        font-size: 1rem;
+    }
+    
+    .fill-stroke-controls {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .toggle-control {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .shape-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .shape-controls {
+        padding: 12px;
+    }
+}
+
+/* Dark Theme  */
+.dark-theme .shape-controls {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    border-color: #4a5568;
+}
+
+.dark-theme .shape-controls .control-label {
+    color: #e2e8f0;
+}
+
+.dark-theme .shape-btn {
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+.dark-theme .shape-btn:hover {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    border-color: #667eea;
+}
+
+.dark-theme .shape-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.dark-theme .toggle-control label {
+    color: #a0aec0;
+}
+
+.dark-theme .toggle-control label:hover {
+    color: #667eea;
+}
+
+.dark-theme .toggle-control input[type="checkbox"] {
+    background: #2d3748;
+    border-color: #4a5568;
+}
+
+.dark-theme .toggle-control input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+}
+
+/* Animation */
+@keyframes shapeSelect {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.shape-btn.active {
+    animation: shapeSelect 0.3s ease-out;
+}
+
+/* Shape preview styles */
+.shape-preview {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Resize handle styling enhancements */
+.shape-resize-handle {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border: 2px solid #667eea;
+    border-radius: 50%;
+    cursor: nw-resize;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.shape-resize-handle:hover {
+    transform: scale(1.2);
+    background: #667eea;
+    border-color: white;
+}
+
+/* Selection border */
+.shape-selected {
+    outline: 2px dashed #667eea;
+    outline-offset: 2px;
+}

@@ -1,0 +1,197 @@
+/* Import controls section */
+.import-controls-section {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.import-section-title {
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 15px 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.import-section-title i {
+    color: #667eea;
+    font-size: 1rem;
+}
+
+.import-section-title::before {
+    display: none; 
+}
+/* Import buttons */
+.import-btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.import-btn:last-child {
+    margin-bottom: 0;
+}
+
+.import-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.import-btn:active {
+    transform: translateY(0);
+}
+
+/* (Import Images) */
+.btn.btn-primary.import-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn.btn-primary.import-btn:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+/* (Delete Selected) */
+.btn.btn-warning.import-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.btn.btn-warning.import-btn:hover {
+    background: linear-gradient(135deg, #ed64a6 0%, #e53e3e 100%);
+}
+
+/* (Clear All) */
+.btn.btn-danger.import-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+}
+
+.btn.btn-danger.import-btn:hover {
+    background: linear-gradient(135deg, #e55353 0%, #d63031 100%);
+}
+
+/* Dark theme support */
+.dark-theme .import-controls-section {
+    background: #374151;
+    border-color: #4a5568;
+}
+
+.dark-theme .import-section-title {
+    color: #e2e8f0;
+}
+
+.dark-theme .import-section-title i {
+    color: #667eea;
+}
+
+/* Import status indicator */
+.import-status {
+    font-size: 11px;
+    color: #718096;
+    margin-top: 8px;
+    text-align: center;
+    font-style: italic;
+}
+
+.dark-theme .import-status {
+    color: #a0aec0;
+}
+
+/* File input styling */
+input[type="file"] {
+    opacity: 0;
+    position: absolute;
+    z-index: -1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .import-controls-section {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .import-btn {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+    
+    .import-section-title {
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+    }
+}
+
+/* Additional styles */
+.import-tool-section {
+    border-top: 2px solid #e2e8f0;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.dark-theme .import-tool-section {
+    border-top-color: #4a5568;
+}
+
+/* Animation */
+@keyframes imageLoad {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.image-loading {
+    animation: imageLoad 0.3s ease-out;
+}
+
+/* Cursor styles */
+.canvas-area {
+    cursor: default;
+}
+
+.canvas-area.dragging {
+    cursor: move;
+}
+
+.canvas-area.resizing {
+    cursor: nw-resize;
+}
+
+.canvas-area.resize-n,
+.canvas-area.resize-s {
+    cursor: ns-resize;
+}
+
+.canvas-area.resize-e,
+.canvas-area.resize-w {
+    cursor: ew-resize;
+}
+
+.canvas-area.resize-ne,
+.canvas-area.resize-sw {
+    cursor: nesw-resize;
+}
+
+.canvas-area.resize-nw,
+.canvas-area.resize-se {
+    cursor: nw-resize;
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Drawing Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/import-tool-styles.css">
+  <link rel="stylesheet" href="css/text-tool-styles.css">
+  <link rel="stylesheet" href="css/shape-tool-styles.css">
+  <link rel="stylesheet" href="css/magnifier-tool-styles.css">
+  <link rel="stylesheet" href="css/clipart-tool-styles.css">
+  <link rel="stylesheet" href="css/fillbucket-tool-styles.css">
+  <link rel="stylesheet" href="css/emoji-tool-styles.css">
+  <link rel="stylesheet" href="css/voice-commands-styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- Loader Redirect Script - Add this right after head -->
+  <script>
+    // Check if user came from loader
+    const cameFromLoader = sessionStorage.getItem('loaderCompleted');
+    
+    // If not from loader and not already redirecting, redirect to loader
+    if (!cameFromLoader && !window.location.search.includes('fromLoader')) {
+      // Add a flag to prevent infinite redirects during development
+      window.location.href = 'loader.html';
+    }
+    
+    // Clear the session storage flag so it works for next visit
+    if (cameFromLoader) {
+      sessionStorage.removeItem('loaderCompleted');
+    }
+  </script>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-paint-brush"></i>
+          <span>Drawing Studio</span>
+        </div>
+        <div class="header-controls">
+          <!-- Option 1: Keep undo/redo in header (current placement) -->
+          <div class="undo-redo-controls">
+            <button id="undoButton" class="action-btn" title="Undo (Ctrl+Z)">
+              <i class="fas fa-undo"></i>
+            </button>
+            <button id="redoButton" class="action-btn" title="Redo (Ctrl+Y)">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+          <button id="voiceToggleNav" class="voice-nav-btn" title="Toggle Voice Commands">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button id="themeToggle" class="theme-btn" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h3><i class="fas fa-tools"></i> Tools</h3>
+        <button id="sidebarToggle" class="sidebar-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+      <div class="tools-container">
+        <!-- Tools will be dynamically added by toolbox.js -->
+      </div>
+    </div>
+    
+    <div id="content" class="canvas-area">
+      <!-- Canvas will be created by p5.js -->
+    </div>
+    
+    <div class="options">
+      <!-- Option 2: Alternative placement in options panel -->
+      <div class="options-header">
+        <div class="options-title">
+          <i class="fas fa-sliders-h"></i>
+          Controls
+        </div>
+        <!-- Uncomment this section if you prefer undo/redo in the options panel -->
+        <!--
+        <div class="options-controls">
+          <button id="undoButton" class="action-btn" title="Undo (Ctrl+Z)">
+            <i class="fas fa-undo"></i>
+          </button>
+          <button id="redoButton" class="action-btn" title="Redo (Ctrl+Y)">
+            <i class="fas fa-redo"></i>
+          </button>
+        </div>
+        -->
+      </div>
+      
+      <div class="controls-section">
+        <div class="control-group">
+          <label for="brushSize"><i class="fas fa-paint-brush"></i> Brush Size</label>
+          <input type="range" id="brushSize" name="brushSize" min="1" max="50" value="5" class="slider">
+          <span id="brushSizeValue">5</span>
+        </div>
+        
+        <div class="control-group">
+          <label for="opacity"><i class="fas fa-adjust"></i> Opacity</label>
+          <input type="range" id="opacity" name="opacity" min="10" max="100" value="100" class="slider">
+          <span id="opacityValue">100%</span>
+        </div>
+      </div>
+      
+      <div class="action-buttons">
+        <button id="clearCanvas" class="btn btn-warning">
+          <i class="fas fa-eraser"></i>
+          Clear Canvas
+        </button>
+        <button id="saveImage" class="btn btn-primary">
+          <i class="fas fa-download"></i>
+          Save Image
+        </button>
+      </div>
+      
+      <div class="colourPalette" id="colourPalette">
+        <!-- Color swatches will be dynamically added -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- Voice Commands Interface -->
+  <div class="voice-controls" id="voiceControls" style="display: none;">
+    <div class="voice-header">
+      <h3><i class="fas fa-microphone"></i> Voice Commands</h3>
+      <button class="voice-close-btn" id="voiceCloseBtn" title="Close Voice Commands">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="voiceStatus">Voice commands ready</div>
+    <button id="voiceToggle" class="voice-button">
+      <i class="fas fa-microphone"></i>
+      Start Listening
+    </button>
+    <button class="voice-help-button" onclick="voiceCommands && voiceCommands.showHelp()">
+      <i class="fas fa-question-circle"></i> Help
+    </button>
+    <div id="voiceFeedback"></div>
+  </div>
+  
+  <!-- Voice Indicator -->
+  <div class="voice-indicator" id="voiceIndicator">
+    <i class="fas fa-microphone"></i>
+    <span id="voiceIndicatorText">Listening...</span>
+  </div>
+  
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+  <script src="sketch.js"></script>
+  <script src="toolbox.js"></script>
+  <script src="colourPalette.js"></script>
+  <script src="freehandTool.js"></script>
+  <script src="lineToTool.js"></script>
+  <script src="mirrorDrawTool.js"></script>
+  <script src="textTool.js"></script>
+  <script src="eraserTool.js"></script>
+  <script src="importTool.js"></script>
+  <script src="shapeTool.js"></script>
+  <script src="magnifierTool.js"></script>
+  <script src="clipartTool.js"></script>
+  <script src="fillBucketTool.js"></script>
+  <script src="emojiTool.js"></script>
+  <script src="voiceCommands.js"></script>
+  <script src="helperFunctions.js"></script>
+</body>
+</html>

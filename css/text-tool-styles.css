@@ -1,0 +1,162 @@
+/* Text Tool */
+
+#textOptions {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.dark-theme #textOptions {
+    background: #374151;
+    border-color: #4a5568;
+}
+
+/* Font family select styling */
+.select-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    color: #2d3748;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.select-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.select-input:hover {
+    border-color: #cbd5e0;
+}
+
+.dark-theme .select-input {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+.dark-theme .select-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.dark-theme .select-input:hover {
+    border-color: #718096;
+}
+
+/* Text input overlay styles */
+.text-input-overlay {
+    position: absolute;
+    z-index: 1000;
+    border: 2px solid #667eea;
+    border-radius: 4px;
+    padding: 4px 8px;
+    background: white;
+    font-family: inherit;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+.dark-theme .text-input-overlay {
+    background: #2d3748;
+    color: #e2e8f0;
+    border-color: #667eea;
+}
+
+/* Text selection indicators */
+.text-selection-border {
+    pointer-events: none;
+    position: absolute;
+    border: 2px dashed #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 2px;
+}
+
+/* Instructions for text tool */
+.text-tool-instructions {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #4c51bf;
+    line-height: 1.4;
+}
+
+.dark-theme .text-tool-instructions {
+    background: rgba(102, 126, 234, 0.2);
+    color: #a5b4fc;
+    border-color: rgba(102, 126, 234, 0.4);
+}
+
+.text-tool-instructions .instruction-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.text-tool-instructions .instruction-item:last-child {
+    margin-bottom: 0;
+}
+
+.text-tool-instructions i {
+    width: 16px;
+    margin-right: 0.5rem;
+    font-size: 10px;
+}
+
+/* Responsive text control */
+@media (max-width: 768px) {
+    #textOptions {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .select-input {
+        font-size: 14px; 
+        padding: 10px 12px;
+    }
+    
+    .text-tool-instructions {
+        font-size: 10px;
+        padding: 10px;
+        margin-top: 12px;
+    }
+}
+
+/* Additional styles */
+.text-tool-section {
+    border-top: 2px solid #e2e8f0;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.text-tool-section-header {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.text-tool-section-header i {
+    color: #667eea;
+}
+
+.dark-theme .text-tool-section {
+    border-top-color: #4a5568;
+}
+
+.dark-theme .text-tool-section-header {
+    color: #e2e8f0;
+}

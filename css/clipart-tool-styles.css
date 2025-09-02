@@ -1,0 +1,293 @@
+/* Clipart Tool Styles */
+
+/* Clipart Selection Group */
+.clipart-selection-group {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--surface-color, #f8f9fa);
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #e9ecef);
+}
+
+.clipart-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--text-primary, #2d3748);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.clipart-label i {
+    color: var(--accent-color, #667eea);
+}
+
+/* Clipart Grid */
+.clipart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 12px;
+    padding: 8px 0;
+}
+
+/* Individual Clipart Item */
+.clipart-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    background: var(--background-color, #ffffff);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    min-height: 85px;
+}
+
+.clipart-item:hover {
+    border-color: var(--accent-color, #667eea);
+    background: var(--hover-color, #f0f4ff);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.clipart-item.active {
+    border-color: var(--accent-color, #667eea);
+    background: var(--active-color, #e6f3ff);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.clipart-item.active::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-color, #667eea);
+    border-radius: 50%;
+}
+
+.clipart-item.active::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 16px;
+    height: 16px;
+    color: white;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Clipart Preview */
+.clipart-preview {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clipart-preview svg {
+    width: 100%;
+    height: 100%;
+    max-width: 40px;
+    max-height: 40px;
+}
+
+/* Clipart Name */
+.clipart-name {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #6c757d);
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.2;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+.clipart-item.active .clipart-name {
+    color: var(--accent-color, #667eea);
+    font-weight: 600;
+}
+
+/* Instructions Group */
+.clipart-instructions {
+    margin-top: 15px;
+    padding: 12px;
+    background: var(--info-bg, #e8f4fd);
+    border-radius: 6px;
+    border-left: 3px solid var(--info-color, #3498db);
+}
+
+.instructions-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--info-color, #3498db);
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.clipart-instructions-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #6c757d);
+    line-height: 1.4;
+}
+
+.clipart-instructions-text p {
+    margin: 2px 0;
+    padding-left: 8px;
+}
+
+/* Dark Theme */
+.dark-theme .clipart-selection-group {
+    background: var(--dark-surface, #2a2d3a);
+    border-color: var(--dark-border, #3a3f4b);
+}
+
+.dark-theme .clipart-label {
+    color: var(--dark-text-primary, #e2e8f0);
+}
+
+.dark-theme .clipart-item {
+    background: var(--dark-background, #1e2025);
+    border-color: transparent;
+}
+
+.dark-theme .clipart-item:hover {
+    background: var(--dark-hover, #2d3748);
+    border-color: var(--accent-color, #667eea);
+}
+
+.dark-theme .clipart-item.active {
+    background: var(--dark-active, #2b3544);
+    border-color: var(--accent-color, #667eea);
+}
+
+.dark-theme .clipart-name {
+    color: var(--dark-text-secondary, #a0aec0);
+}
+
+.dark-theme .clipart-item.active .clipart-name {
+    color: var(--accent-color, #667eea);
+}
+
+.dark-theme .clipart-instructions {
+    background: var(--dark-info-bg, #1a365d);
+    border-left-color: var(--info-color, #3498db);
+}
+
+.dark-theme .instructions-label {
+    color: var(--info-color, #3498db);
+}
+
+.dark-theme .clipart-instructions-text {
+    color: var(--dark-text-secondary, #a0aec0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .clipart-grid {
+        grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+        gap: 8px;
+    }
+    
+    .clipart-item {
+        padding: 10px 6px;
+        min-height: 75px;
+    }
+    
+    .clipart-preview {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .clipart-preview svg {
+        max-width: 35px;
+        max-height: 35px;
+    }
+    
+    .clipart-name {
+        font-size: 0.7rem;
+    }
+    
+    .clipart-instructions-text {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .clipart-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .clipart-selection-group {
+        padding: 12px;
+    }
+    
+    .clipart-item {
+        padding: 8px 4px;
+        min-height: 65px;
+    }
+    
+    .clipart-preview {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .clipart-preview svg {
+        max-width: 30px;
+        max-height: 30px;
+    }
+    
+    .clipart-name {
+        font-size: 0.65rem;
+    }
+}
+
+/* Animation Effects */
+@keyframes clipartSelect {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.clipart-item.active {
+    animation: clipartSelect 0.3s ease;
+}
+
+/* Accessibility */
+.clipart-item:focus {
+    outline: 2px solid var(--accent-color, #667eea);
+    outline-offset: 2px;
+}
+
+/* Loading state for clipart previews */
+.clipart-preview.loading {
+    background: var(--loading-bg, #f0f0f0);
+    animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.5;
+    }
+}
